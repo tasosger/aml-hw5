@@ -1,0 +1,55 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,parskip,enumitem}
+\setlength{\parindent}{0pt}
+\allowdisplaybreaks[1]
+\newcommand{\relu}{\operatorname{ReLU}}
+
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{1.5in}
+{\Large Applied Machine Learning\par}
+\vspace{0.2in}
+{\large CS5785 / ORIE5750 / ECE5414\par}
+\vspace{0.7in}
+{\Huge\bfseries Homework 5\par}
+\vspace{0.2in}
+{\Large Programming and Written Exercises\par}
+\vfill
+\end{titlepage}
+
+\section*{Written Exercises}
+\section*{Question 1}
+
+\subsection*{(a) ReLU units representing linear hidden units}
+Yes, for unrestricted real-valued inputs. Let a network with $m$ linear
+hidden units be $f(x)=V(Wx+b)+c$. The following identity holds
+componentwise:
+\[
+z=\relu(z)-\relu(-z).
+\]
+Consequently, the same function can be represented by a ReLU network as
+\[
+f(x)=V\relu(Wx+b)-V\relu(-Wx-b)+c.
+\]
+Use hidden weights $[W;-W]$, hidden biases $[b;-b]$, and output weights
+$[V,-V]$, keeping output bias $c$. This construction uses $2m$ ReLU
+units. More hidden units can be needed: one linear unit represents
+$f(x)=x$ on the whole real line, whereas one ReLU unit cannot and two
+suffice. Doubling is sufficient, but need not be minimal for a
+redundant or constant network.
+
+\subsection*{(b) Linear hidden units representing a ReLU network}
+No, not in general. Regardless of its hidden width, a network with
+linear hidden units collapses to an affine map:
+\[
+f(x)=V(Wx+b)+c=(VW)x+(Vb+c).
+\]
+A single ReLU unit can represent $f(x)=\max\{0,x\}$, which is zero for
+negative inputs and equals $x$ for positive inputs. No affine function
+has both behaviors on the entire real line. Therefore, increasing the
+number of linear hidden units cannot reproduce every mapping available
+to a ReLU network, although affine special cases remain representable.
+
+\end{document}

@@ -1,0 +1,15 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+tmp/
+hw5_ecg/
+HW5_ECG_Data.zip
+test.zip
+models/
+checkpoints/
+*.pt
+*.pth
+.env
+.env.*
+kaggle.json
+.DS_Store
